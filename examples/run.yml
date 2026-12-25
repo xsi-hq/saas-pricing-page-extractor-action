@@ -1,0 +1,19 @@
+name: Run SaaS Pricing Page Extractor
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/saas-pricing-page-extractor-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            https://supabase.com/pricing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saas-pricing
+          path: saas-pricing

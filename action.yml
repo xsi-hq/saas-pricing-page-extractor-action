@@ -1,0 +1,68 @@
+name: SaaS Pricing Page Extractor (Apify)
+description: Extract SaaS plans, prices and limits with the xsi/saas-pricing-page-extractor Apify Actor.
+author: xsi
+branding:
+  icon: box
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  urls:
+    description: Pricing page URLs or domains, one per line.
+    required: true
+  output-dir:
+    description: Directory where results.json and pricing.md are written.
+    required: false
+    default: 'saas-pricing'
+  discover:
+    description: If true, look for /pricing or /plans when the URL is not a pricing page. Schema default is true.
+    required: false
+    default: 'true'
+  max-pages:
+    description: Upper limit of input URLs processed, from 1 to 5000.
+    required: false
+    default: '500'
+  include-markdown:
+    description: If true, include the Markdown comparison table. Schema default is true.
+    required: false
+    default: 'true'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01. Sent as maxTotalChargeUsd.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  row-count:
+    description: Number of dataset rows written to results.json.
+    value: ${{ steps.extract.outputs.row-count }}
+  error-count:
+    description: Number of dataset rows that carry an error.
+    value: ${{ steps.extract.outputs.error-count }}
+  results-json:
+    description: Path of results.json.
+    value: ${{ steps.extract.outputs.results-json }}
+  output-dir:
+    description: Directory containing the result files.
+    value: ${{ steps.extract.outputs.output-dir }}
+  markdown-file:
+    description: Path of the Markdown file built from returned markdown fields.
+    value: ${{ steps.extract.outputs.markdown-file }}
+runs:
+  using: composite
+  steps:
+    - id: extract
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_DISCOVER: ${{ inputs.discover }}
+        INPUT_MAX_PAGES: ${{ inputs.max-pages }}
+        INPUT_INCLUDE_MARKDOWN: ${{ inputs.include-markdown }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/extract.mjs"
