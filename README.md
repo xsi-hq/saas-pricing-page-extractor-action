@@ -1,5 +1,7 @@
 # SaaS Pricing Page Extractor (Apify)
 
+Product page: https://xsi-hq.github.io/paid-apify-catalog/saas-pricing-page-extractor/
+
 GitHub Action that runs the public Apify Actor [xsi/saas-pricing-page-extractor](https://apify.com/xsi/saas-pricing-page-extractor) and writes the dataset rows to results.json. When the Actor returns a markdown field, those texts are also written to pricing.md.
 
 The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
